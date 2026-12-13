@@ -10,7 +10,6 @@
 void kmp_build_dfa(const unsigned char *pattern, size_t m, size_t *dfa,
                    size_t *restart)
 {
-    (void)pattern;
        for (size_t c = 0; c < KMP_ALPHABET; c++)
     {
         dfa[c * m] = 0;
@@ -27,7 +26,7 @@ void kmp_build_dfa(const unsigned char *pattern, size_t m, size_t *dfa,
             dfa[c * m + j] = dfa[c * m + X];
         }
 
-        dfa[(size_t)pattern[j] * m + j] = j;
+        dfa[(size_t)pattern[j] * m + j] = j+1;
 
         X = dfa[(size_t)pattern[j] * m + X];
     }
