@@ -52,11 +52,11 @@ int search_all(const unsigned char *text, size_t n,
                match_fn emit, void *context)
 {
 if (m == 0 || pattern == NULL ||
-        emit == NULL || text == NULL)
+        emit == NULL || n>0 && text == NULL)
     {
         return SEARCH_BAD_ARGUMENT;
     }
-/
+
     if (n == 0 || m > n)
     {
         return SEARCH_OK;
@@ -82,9 +82,9 @@ if (m == 0 || pattern == NULL ||
     for (size_t i = 0; i < n; i++)
     {
         j = dfa[(size_t)text[i] * m + j];
-        if (j >= m)
+        if (j == m)
         {
-            size_t position = i - m;
+            size_t position = i - m+1;
             if (emit(position, context) != 0)
             {
                 free(dfa);
