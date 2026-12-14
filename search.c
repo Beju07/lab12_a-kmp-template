@@ -67,7 +67,7 @@ if (m == 0 || pattern == NULL ||
         return SEARCH_BAD_ARGUMENT;
     }
 
-    size_t *dfa = malloc(KMP_ALPHABET * m * sizeof(size_t));
+    size_t *dfa = malloc(KMP_ALPHABET * m * sizeof(*dfa));
 
     if (dfa == NULL)
     {
@@ -90,7 +90,7 @@ if (m == 0 || pattern == NULL ||
                 free(dfa);
                 return SEARCH_OUTPUT_ERROR;
             }
-            j = 0;
+            j = restart;
         }
     }
     free(dfa);
